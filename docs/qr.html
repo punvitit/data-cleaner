@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sheet Scrub QR</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<meta name="theme-color" content="#17624a">
+<link rel="stylesheet" href="base.css">
+<style>
+/* The QR alone, for a room reading it off a projector: as large as the screen allows, the address
+   under it for whoever cannot scan. The bar is the page's own. */
+:root{--wrap:1200px;--pad:20px}
+html,body{height:100%}
+body{background:var(--paper);display:grid;grid-template-rows:auto 1fr}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad);width:100%}
+.bar{border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;text-decoration:none;margin-right:auto}
+.brand svg{width:30px;height:30px;flex:none}
+.tools{display:flex;align-items:center;gap:6px}
+.room{display:grid;place-content:center;justify-items:center;text-align:center;gap:clamp(12px,2.4vh,28px);padding:clamp(16px,3vh,40px) var(--pad)}
+.room h1{font-size:clamp(22px,4.2vh,44px);line-height:1.35}
+.room img{width:min(58vh,84vw);height:min(58vh,84vw);border-radius:var(--rl);border:1px solid var(--line2);background:#fff}
+.room .scan{font-size:clamp(16px,2.8vh,28px);line-height:1.5;color:var(--mut)}
+.room .addr{font-size:clamp(16px,min(4vh,5vw),40px);line-height:1.4;font-weight:600;color:var(--ink);text-decoration:none;white-space:nowrap}
+.room .addr:hover{text-decoration:underline;text-underline-offset:6px}
+</style>
+<script src="release.js"></script>
+<script src="words.js"></script>
+</head>
+<body>
+
+<header class="bar">
+ <div class="wrap">
+  <a class="brand" href="index.html">
+   <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="14" fill="#17624a"/><rect x="11" y="10" width="38" height="42" rx="4" fill="#fff"/><path d="M11 14a4 4 0 0 1 4-4h30a4 4 0 0 1 4 4v7H11z" fill="#9fd3bb"/><path d="M11 31h38v10H11z" fill="#d5ebdf"/><path d="M18 26h22" stroke="#cf3a30" stroke-width="4" stroke-linecap="round"/><path d="M18 36h10" stroke="#2a56d8" stroke-width="4" stroke-linecap="round"/><circle cx="46" cy="46" r="15" fill="#fff"/><circle cx="46" cy="46" r="12" fill="#1f4bc9"/><path d="M40.5 46.5l4 4 7.5-8.5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <span>Sheet Scrub</span>
+  </a>
+  <div class="tools">
+   <div class="seg" role="group" data-t-aria="lang"><button data-lang="th">ไทย</button><button data-lang="en">EN</button></div>
+   <button class="ic" data-a="theme" data-t-aria="theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+  </div>
+ </div>
+</header>
+
+<main class="room">
+ <h1 data-t="h"></h1>
+ <img src="qr.svg" width="600" height="600" alt="">
+ <p class="scan" data-t="qrBig"></p>
+ <a class="addr" href="index.html">punvitit.github.io/sheet-scrub</a>
+</main>
+</body>
+</html>

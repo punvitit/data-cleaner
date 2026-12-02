@@ -1,0 +1,4 @@
+.DS_Store
+__pycache__/
+# built by app/build.py; the released copy is docs/app.html
+app/Sheet Scrub.html

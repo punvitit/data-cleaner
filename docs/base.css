@@ -1,0 +1,37 @@
+/* What the page shares with the app, so both read as one product: the app's colours, light and
+   dark, its type, its buttons and its language switch, copied from app/src/app.css. The fonts are
+   the app's own files; release.py copies them beside the page and points these lines at them. */
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(fonts/tss_AoJJRAhL3BTrK3r2xxbFhvKfyBB6l7hHT30L9AGKoXOrFCUb6Q.woff2) format('woff2');unicode-range:U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC}
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(fonts/tss_AoJJRAhL3BTrK3r2xxbFhvKfyBB6l7hHT30L9BWKoXOrFCU.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:Plex;font-weight:500;font-display:swap;src:url(fonts/tss6AoJJRAhL3BTrK3r2xxbFhvKfyBB6l7hHT30L_OaptEqJGQ8h4Cah1Q.woff2) format('woff2');unicode-range:U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC}
+@font-face{font-family:Plex;font-weight:500;font-display:swap;src:url(fonts/tss6AoJJRAhL3BTrK3r2xxbFhvKfyBB6l7hHT30L_OaptF6JGQ8h4CY.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:Plex;font-weight:600;font-display:swap;src:url(fonts/tss6AoJJRAhL3BTrK3r2xxbFhvKfyBB6l7hHT30L_MqutEqJGQ8h4Cah1Q.woff2) format('woff2');unicode-range:U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC}
+@font-face{font-family:Plex;font-weight:600;font-display:swap;src:url(fonts/tss6AoJJRAhL3BTrK3r2xxbFhvKfyBB6l7hHT30L_MqutF6JGQ8h4CY.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root{color-scheme:light dark;
+--paper:light-dark(#fff,#171b19);--desk:light-dark(#f5f6f6,#101312);--soft:light-dark(#eef0ef,#232927);--sel:light-dark(#e3e7e5,#2f3734);
+--line:light-dark(#e3e6e5,#2a312e);--line2:light-dark(#cdd3d0,#414a46);--edge:light-dark(#818b86,#7a857f);
+--ink:light-dark(#17201c,#e7ece9);--mut:light-dark(#57615c,#a2aca7);
+--acc:light-dark(#17624a,#7fd6ae);--acch:light-dark(#0f4c38,#9be3c3);--onacc:light-dark(#fff,#0b1510);
+--red:light-dark(#b3261e,#ff9a91);--redt:light-dark(#fdeeec,#371e1b);
+--blue:light-dark(#1b49bd,#9bb9ff);--bluet:light-dark(#ebf1fd,#1b2742);
+--r:6px;--rl:10px}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.7 "Plex","IBM Plex Sans Thai Looped","IBM Plex Sans Thai","Noto Sans Thai",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}h1,h2,h3{font-weight:600;text-wrap:balance}
+a{color:inherit}img{max-width:100%;height:auto;display:block}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.btn{min-height:44px;padding:0 20px;border-radius:var(--r);border:1px solid var(--line2);background:var(--paper);font-weight:500;font-size:16px;line-height:1.5;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;text-decoration:none;transition:background-color .12s,border-color .12s}
+.btn:hover{background:var(--soft);border-color:var(--edge)}.btn:active{background:var(--sel)}
+.btn.pri{background:var(--acc);color:var(--onacc);border-color:var(--acc)}.btn.pri:hover,.btn.pri:active{background:var(--acch);border-color:var(--acch)}
+.btn svg,.ic svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ic{width:36px;height:36px;border-radius:var(--r);display:inline-grid;place-items:center}.ic:hover{background:var(--soft)}
+.seg{display:inline-flex;gap:2px;padding:2px;border-radius:var(--r);background:var(--soft)}
+.seg button{min-height:32px;padding:0 10px;border-radius:4px;border:1px solid transparent;font-size:13px;font-weight:500;color:var(--mut);text-align:center}
+.seg button:hover{color:var(--ink)}.seg button[aria-pressed=true]{background:var(--paper);border-color:var(--line2);color:var(--ink)}
+/* a picture of the app has one file for light and one for dark */
+.shot-dark{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .shot-light{display:none}:root:not([data-theme=light]) .shot-dark{display:block}}
+:root[data-theme=dark] .shot-light{display:none}:root[data-theme=dark] .shot-dark{display:block}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
