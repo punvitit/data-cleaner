@@ -19,11 +19,11 @@ test("thai id, titles, duration, sha",()=>{assert.equal(thIdOK("1-1017-00230-70-
  assert.equal(sha256("abc"),"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");assert.equal(sha256(""),"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855");assert.equal(sha256("a".repeat(200)).length,64)});
 test("partial thai",()=>{assert.equal(partial("เกรียงไกร ใจดี"),"เก•••"+" ใจ•••");assert.equal(partial("somchai@x.co"),"s***@x.co");assert.equal(partial("081-234-5678"),"•••-•••-5678")});
 test("csv: zeros, thai, tis620, dates stay",()=>{
- const z=readBook(fs.readFileSync("/tmp/sheet-scrub-test/fx/zero.csv"),"z.csv").sheets[0].grid();const d=build(z,0,1);assert.deepEqual(col(d,0),["00123","00456"]);assert.deepEqual(col(d,1),["ทดสอบ หนึ่ง","ทดสอบ สอง"]);assert.deepEqual(col(d,2),["0812345678","0898765432"]);
+ const z=readBook(fs.readFileSync("/tmp/data-cleaner-test/fx/zero.csv"),"z.csv").sheets[0].grid();const d=build(z,0,1);assert.deepEqual(col(d,0),["00123","00456"]);assert.deepEqual(col(d,1),["ทดสอบ หนึ่ง","ทดสอบ สอง"]);assert.deepEqual(col(d,2),["0812345678","0898765432"]);
  const x=runAll(d,allIssues(d).filter(i=>i.sev==="auto").map(i=>i.op));assert.deepEqual(col(x,3).map(v=>fmtDate(v,"iso")),["2024-02-03","2024-03-15"]);assert.deepEqual(col(x,0),["00123","00456"]);assert.deepEqual(col(x,2),["0812345678","0898765432"]);
- const t=readBook(fs.readFileSync("/tmp/sheet-scrub-test/fx/tis620.csv"),"t.csv");assert.equal(t.enc,"TIS-620");assert.equal(build(t.sheets[0].grid(),0,1).rows[0].v[2],"ฝ่ายขาย")});
+ const t=readBook(fs.readFileSync("/tmp/data-cleaner-test/fx/tis620.csv"),"t.csv");assert.equal(t.enc,"TIS-620");assert.equal(build(t.sheets[0].grid(),0,1).rows[0].v[2],"ฝ่ายขาย")});
 test("xlsx dates are exact, BE fixed, formats kept, round trip",()=>{
- const b=readBook(fs.readFileSync("/tmp/sheet-scrub-test/fx/dates.xlsx"),"d.xlsx").sheets[0].grid();const d=build(b,0,1);
+ const b=readBook(fs.readFileSync("/tmp/data-cleaner-test/fx/dates.xlsx"),"d.xlsx").sheets[0].grid();const d=build(b,0,1);
  assert.equal(fmtDate(d.rows[0].v[1],"iso"),"2024-03-15");assert.equal(fmtDate(d.rows[0].v[2],"iso"),"2024-03-15 09:00");assert.equal(d.rows[1].v[2],.5);assert.equal(d.cols[3].z,"0%");
  const be=allIssues(d).find(i=>i.id==="be");assert.equal(be.n,1);const x=run(d,be.op);assert.equal(fmtDate(x.rows[1].v[1],"iso"),"2024-03-16");
  const back=build(readBook(Buffer.from(bookOf(x)),"b.xlsx").sheets[0].grid(),0,1);assert.equal(fmtDate(back.rows[1].v[1],"iso"),"2024-03-16");assert.equal(back.rows[0].v[0],"00123");assert.equal(back.cols[3].z,"0%");assert.equal(fmtDate(back.rows[0].v[2],"iso"),"2024-03-15 09:00")});

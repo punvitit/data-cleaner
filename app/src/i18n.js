@@ -1,6 +1,6 @@
 const VERSION='__VERSION__';
 /* Where every release is published. A copy on a computer never updates itself, so the start page and the menu link here. */
-const HOME='https://punvitit.github.io/sheet-scrub/';
+const HOME='https://punvitit.github.io/data-cleaner/';
 /* ================================================================
    WORDS  Thai is written first, English follows it.
    ================================================================ */

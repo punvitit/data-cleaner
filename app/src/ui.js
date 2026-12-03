@@ -212,7 +212,7 @@ const base=()=>(S.name.replace(/\.[^.]+$/,'')||'sheet').slice(0,120);
 function renderTop(){
   document.documentElement.lang=L;
   const sh=S.book?.sheets.length>1?S.book.sheets[S.sheet].name+', ':'';
-  $('#top').innerHTML=`<span class="mkw" title="Sheet Scrub ${VERSION}">${MARK}</span><button class="fname" data-a="setup" title="${esc(t('setup'))}"><b>${esc(S.sample?t('sampleNote'):S.name)}</b>${ic('chev')}<span>${esc(sh)}${t('u_rows',S.doc.rows.length)} ${t('u_cols',S.doc.cols.length)}</span></button><span class="sp"></span>
+  $('#top').innerHTML=`<span class="mkw" title="Data Cleaner ${VERSION}">${MARK}</span><button class="fname" data-a="setup" title="${esc(t('setup'))}"><b>${esc(S.sample?t('sampleNote'):S.name)}</b>${ic('chev')}<span>${esc(sh)}${t('u_rows',S.doc.rows.length)} ${t('u_cols',S.doc.cols.length)}</span></button><span class="sp"></span>
   <button class="ic" data-a="undo" title="${t('undo')} (${MOD}Z)" aria-label="${t('undo')}"${S.at?'':' disabled'}>${ic('undo')}</button><button class="ic d" data-a="redo" title="${t('redo')} (${MAC?'⇧⌘Z':'Ctrl+Y'})" aria-label="${t('redo')}"${S.at<S.hist.length-1?'':' disabled'}>${ic('redo')}</button>
   <span id="ba">${viewCtl()}</span>${langSeg()}<button class="ic d" data-a="theme" title="${t('theme')}" aria-label="${t('theme')}">${ic('sun')}</button>
   <button class="btn d" data-a="open">${ic('open')}${t('open')}</button><button class="btn d" data-a="install" id="install"${S.canInstall?'':' hidden'}>${t('install')}</button><button class="ic m" data-a="menu" aria-label="${t('more')}">${ic('more')}</button>
@@ -471,7 +471,7 @@ const DIALOGS={
   for(const n of ask.keys())if(!as.has(n)){const g=guessCol(n,S.doc,taken);st.pick.set(n,g);if(g!=null)taken.add(g)}
   dlg(t('mt_h'),`<p class="p">${t('mt_p',r.name)}</p>${[...st.pick].map(([n,g],i)=>`<div class="mr"><div><b>${esc(n)}</b><small>${esc(ask.get(n).slice(0,3).join(', '))}</small></div><select data-mt="${i}" aria-label="${esc(n)}"><option value="">${t('mt_skip')}</option>${S.doc.cols.filter(c=>![...as.values()].includes(c.id)).map(c=>`<option value="${c.id}"${c.id===g?' selected':''}>${esc(c.name)}</option>`).join('')}</select></div>`).join('')}`,`<button class="btn" data-a="dx">${t('cancel')}</button><button class="btn pri" data-a="mtok">${t('rec_run')}</button>`)},
  runpw(r,as){DIALOGS._r=r;DIALOGS._as=as;dlg(r.name,`<p>${t('pw_run')}</p><form id="rpform" class="form">${pwIn('rp1','pw','')}${pwIn('rp2','pw2','')}<button hidden></button></form><p class="eff no" id="dm">${t('pw_hint')}</p>${pwShow()}`,`<button class="btn" data-a="dx">${t('cancel')}</button><button class="btn pri" data-a="rpok">${t('rec_run')}</button>`);$('#rp1').focus()},
- menu(){dlg('Sheet Scrub '+VERSION,`<div class="tl"><button data-a="open">${ic('open')}${t('open')}</button><button data-a="theme">${ic('sun')}${t('theme')}</button></div><div>${langSeg()}</div><p class="home">${homeLink()}</p>`,'')}
+ menu(){dlg('Data Cleaner '+VERSION,`<div class="tl"><button data-a="open">${ic('open')}${t('open')}</button><button data-a="theme">${ic('sun')}${t('theme')}</button></div><div>${langSeg()}</div><p class="home">${homeLink()}</p>`,'')}
 };
 
 /* ---------- files ---------- */
@@ -543,7 +543,7 @@ async function copyX(){const text=csvOf(S.doc,'\t'),html=htmlOf(S.doc);try{if(gl
 const homeLink=()=>`<a class="home" href="${HOME}" target="_blank" rel="noopener">${t('latest')}</a>`;
 function renderStart(){
   document.documentElement.lang=L;const h=t('smp');$('#app').hidden=true;const s=$('#start');s.hidden=false;
-  s.innerHTML=`<div class="sbar"><span class="mark">${MARK}<span>Sheet Scrub <small>${VERSION} ${homeLink()}</small></span></span><span style="display:flex;gap:8px;align-items:center">${langSeg()}<button class="ic" data-a="theme" title="${t('theme')}" aria-label="${t('theme')}">${ic('sun')}</button><button class="btn" data-a="install"${S.canInstall?'':' hidden'}>${t('install')}</button></span></div>
+  s.innerHTML=`<div class="sbar"><span class="mark">${MARK}<span>Data Cleaner <small>${VERSION} ${homeLink()}</small></span></span><span style="display:flex;gap:8px;align-items:center">${langSeg()}<button class="ic" data-a="theme" title="${t('theme')}" aria-label="${t('theme')}">${ic('sun')}</button><button class="btn" data-a="install"${S.canInstall?'':' hidden'}>${t('install')}</button></span></div>
   <div class="sbody"><div><h1>${t('start_h')}</h1><p class="lead">${t('start_p')}</p><div class="dz"><span class="big">${t('drop')}</span><div class="row"><button class="btn pri" data-a="open">${t('choose')}</button><button class="btn" data-a="sample">${t('sample')}</button></div><small class="pst">${t('paste')}</small><p class="dzm" id="dzmsg" role="alert" hidden></p></div><p class="safe">${ic('lock')}${t('tag')}</p></div>
   <figure class="proof" aria-label="${t('proof')}"><table><thead><tr><th>${esc(h[2])}</th><th>${esc(h[5])}</th><th>${esc(h[6])}</th></tr></thead><tbody>
   <tr><td>${esc('พิมพ์ชนก ใจดี')}</td><td><del>03/02/2567</del><ins>03/02/2024</ins></td><td>ฝ่ายขาย</td></tr>
@@ -607,6 +607,7 @@ document.addEventListener('click',e=>{
   if(d.vr!=null){const k=[...profile(S.doc).get(S.col).vals].sort((m,n)=>n[1]-m[1])[+d.vr][0];return openTool('repl',{find:k,rep:'',mc:true,whole:true})}
   if(d.go!=null)return goTo(+d.go);
   if(d.rec!=null)return runRecipe(recs()[+d.rec]);
+  /* A steps file is marked app:'sheet-scrub', the tool's first name, kept so steps pass between copies of before and after the rename. */
   if(d.recdl!=null){const r=recs()[+d.recdl];return put(r.name+'.steps.json',JSON.stringify({app:'sheet-scrub',...r},null,1))}
   if(d.recdel!=null){const r=recs();r.splice(+d.recdel,1);LSset('ss-recipes',JSON.stringify(r));return renderPanel()}
   if(d.nx!=null){S.notes.splice(+d.nx,1);return renderBar()}

@@ -1,6 +1,6 @@
 # Third-party notices
 
-Sheet Scrub is under the MIT licence in `LICENSE`. The built page, `docs/app.html`, carries two
+Data Cleaner is under the MIT licence in `LICENSE`. The built page, `docs/app.html`, carries two
 works by others inside it, each unchanged and under its own licence.
 
 ## SheetJS Community Edition 0.20.3

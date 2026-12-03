@@ -5,10 +5,10 @@
 const NEWS_FOR='0.8 beta';
 const WORDS={
 th:{
- title:'Sheet Scrub ทำความสะอาดไฟล์ Excel และ CSV',
+ title:'Data Cleaner ทำความสะอาดไฟล์ Excel และ CSV',
  h:'ทำความสะอาดไฟล์ Excel และ CSV',
  lead:'ตรวจหาข้อผิดพลาดในตาราง แสดงค่าก่อนและหลังการแก้ไข แล้วบันทึกเป็นไฟล์ใหม่ โดยไฟล์ต้นฉบับยังคงเดิม',
- open:'เปิด Sheet Scrub',
+ open:'เปิด Data Cleaner',
  download:'ดาวน์โหลด',
  dlNote:r=>`ไฟล์เดียว ขนาด ${r.size} ไม่ต้องติดตั้ง`,
  safe:'ไม่ส่งข้อมูลออกจากเครื่องนี้ และใช้ได้โดยไม่ต้องต่ออินเทอร์เน็ต',
@@ -29,7 +29,7 @@ th:{
  tryB:'ดาวน์โหลดไฟล์ตัวอย่าง',
  qr:'สแกน QR เพื่อเปิดหน้านี้',
  qrOpen:'แสดง QR ขนาดใหญ่',
- qrBig:'สแกน QR เพื่อเปิด Sheet Scrub',
+ qrBig:'สแกน QR เพื่อเปิด Data Cleaner',
  bugH:'แจ้งปัญหา',
  bugP:'หากพบปัญหาในการใช้งาน สามารถแจ้งได้ที่ GitHub กรุณาใช้ข้อมูลสมมติในการแจ้ง และไม่แนบไฟล์หรือข้อมูลจริง เนื่องจากหน้าแจ้งปัญหาเปิดให้ทุกคนอ่านได้',
  bugB:'แจ้งปัญหาที่ GitHub',
@@ -38,10 +38,10 @@ th:{
  lang:'ภาษา',theme:'สลับโหมดสี'
 },
 en:{
- title:'Sheet Scrub: clean up Excel and CSV files',
+ title:'Data Cleaner: clean up Excel and CSV files',
  h:'Clean up Excel and CSV files',
  lead:'Finds the mistakes in a table, shows each value before and after, and saves a new file. The original is never changed.',
- open:'Open Sheet Scrub',
+ open:'Open Data Cleaner',
  download:'Download',
  dlNote:r=>`One file, ${r.size}, nothing to install`,
  safe:'Nothing leaves this computer. Works without internet',
@@ -62,7 +62,7 @@ en:{
  tryB:'Download the sample file',
  qr:'Scan the QR to open this page',
  qrOpen:'Show the QR large',
- qrBig:'Scan the QR to open Sheet Scrub',
+ qrBig:'Scan the QR to open Data Cleaner',
  bugH:'Report a problem',
  bugP:'A problem can be reported on GitHub. Please report it with invented data and attach no real file or data: everyone can read that page.',
  bugB:'Report on GitHub',
@@ -70,7 +70,7 @@ en:{
  source:'Source code is on GitHub',
  lang:'Language',theme:'Switch light or dark'
 }};
-const LINKS={app:'app.html',sample:'sheet-scrub-sample.xlsx',issues:'https://github.com/punvitit/sheet-scrub/issues',source:'https://github.com/punvitit/sheet-scrub',home:'https://punvitit.github.io/sheet-scrub/'};
+const LINKS={app:'app.html',sample:'data-cleaner-sample.xlsx',issues:'https://github.com/punvitit/data-cleaner/issues',source:'https://github.com/punvitit/data-cleaner',home:'https://punvitit.github.io/data-cleaner/'};
 (()=>{
  const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
  let L=ls.get('ss-lang')||((navigator.language||'').startsWith('th')?'th':'en'),TH=ls.get('ss-theme');

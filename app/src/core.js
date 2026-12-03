@@ -255,6 +255,7 @@ const b64=u=>{let x='';for(let i=0;i<u.length;i+=8192)x+=String.fromCharCode(...
 const unb64=x=>Uint8Array.from(atob(x.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const pack=v=>typeof v==='number'?'n'+v:isD(v)?'d'+(+v):typeof v==='boolean'?'b'+(v?1:0):'s'+v;
 const unpack=x=>x[0]==='n'?Number(x.slice(1)):x[0]==='d'?new Date(Number(x.slice(1))):x[0]==='b'?x[1]==='1':x.slice(1);
+/* The salt keeps the tool's first name, sheet-scrub: changed, every code made before would no longer open. */
 async function pwKey(pw){
   const c=subtle(),base=await c.importKey('raw',te.encode(pw.normalize('NFC')),'PBKDF2',false,['deriveBits']);
   const k=new Uint8Array(await c.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:te.encode('sheet-scrub/enc1'),iterations:600000},base,512));

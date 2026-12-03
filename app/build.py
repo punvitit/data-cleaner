@@ -1,4 +1,4 @@
-"""Builds "Sheet Scrub.html" beside this file: one page that holds its library, fonts and icon.
+"""Builds "Data Cleaner.html" beside this file: one page that holds its library, fonts and icon.
 
     python3 build.py
 
@@ -22,17 +22,17 @@ fav = "data:image/svg+xml," + quote(rd("icon/small.svg").strip(), safe="/:=' ").
 app = "\n".join(rd("src/" + f) for f in ("i18n.js", "core.js", "ui.js")).replace("__VERSION__", version)
 
 html = f"""<!DOCTYPE html>
-<!-- Sheet Scrub {version}. Copyright (c) 2026 Pun Vitit. MIT licence.
-     Source, licence and notices: https://github.com/punvitit/sheet-scrub -->
+<!-- Data Cleaner {version}. Copyright (c) 2026 Pun Vitit. MIT licence.
+     Source, licence and notices: https://github.com/punvitit/data-cleaner -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sheet Scrub</title>
+<title>Data Cleaner</title>
 <meta name="version" content="{version}">
 <link rel="icon" type="image/svg+xml" href="{fav}">
 <link rel="apple-touch-icon" href="data:image/png;base64,{b64('icon/256.png')}">
-<meta name="apple-mobile-web-app-title" content="Sheet Scrub">
+<meta name="apple-mobile-web-app-title" content="Data Cleaner">
 <meta name="theme-color" content="#17624a">
 <script type="application/json" id="claude-artifacts-manifest">{{"permissions": []}}</script>
 <script>
@@ -62,8 +62,8 @@ if(location.protocol==='file:')ssLock();
 </body>
 </html>
 """
-out = HERE / "Sheet Scrub.html"
+out = HERE / "Data Cleaner.html"
 out.write_text(html, encoding="utf-8")
 if sys.platform == "darwin":
-    subprocess.run(["osascript", "-l", "JavaScript", str(HERE / "icon/set-icon.js"), str(HERE / "icon/SheetScrub.icns"), str(out)], check=True, capture_output=True)
+    subprocess.run(["osascript", "-l", "JavaScript", str(HERE / "icon/set-icon.js"), str(HERE / "icon/DataCleaner.icns"), str(out)], check=True, capture_output=True)
 print(f"{out.name} {version} {len(html.encode()):,} bytes")
